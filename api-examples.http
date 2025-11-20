@@ -1,0 +1,84 @@
+### E-commerce Microservices API Examples
+### Use this file with REST Client extension in VS Code
+
+### 1. Health Check - Product Service
+GET http://localhost:3001/products
+
+### 2. Get specific product
+GET http://localhost:3001/products/1
+
+### 3. Get stock updates (KSQL stream)
+GET http://localhost:3001/products/stock/updates
+
+### 4. Create a sale
+POST http://localhost:3002/sales
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "quantity": 2,
+  "customerEmail": "customer@example.com"
+}
+
+### 5. Get all sales
+GET http://localhost:3002/sales
+
+### 6. Get specific sale
+GET http://localhost:3002/sales/1
+
+### 7. Reserve stock (internal API)
+POST http://localhost:3001/stock/reserve
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "quantity": 3
+}
+
+### 8. Release reserved stock (internal API)
+POST http://localhost:3001/stock/release
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "quantity": 2
+}
+
+### 9. Create multiple sales to test stock updates
+POST http://localhost:3002/sales
+Content-Type: application/json
+
+{
+  "productId": 2,
+  "quantity": 1,
+  "customerEmail": "customer2@example.com"
+}
+
+### 10. Create sale with insufficient stock (should fail)
+POST http://localhost:3002/sales
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "quantity": 100,
+  "customerEmail": "customer3@example.com"
+}
+
+### 11. Create sale without email (optional field)
+POST http://localhost:3002/sales
+Content-Type: application/json
+
+{
+  "productId": 3,
+  "quantity": 1
+}
+
+### 12. Invalid sale request (should fail validation)
+POST http://localhost:3002/sales
+Content-Type: application/json
+
+{
+  "productId": "invalid",
+  "quantity": -1,
+  "customerEmail": "invalid-email"
+}
